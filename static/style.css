@@ -1,0 +1,191 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  width: 90%;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.card-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1;
+  min-width: 220px;
+  color: white;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+.card:nth-child(1) {
+  background: #3498db;
+}
+
+.card:nth-child(2) {
+  background: #2ecc71;
+}
+
+.card:nth-child(3) {
+  background: #e74c3c;
+}
+
+.card:nth-child(4) {
+  background: #f39c12;
+}
+
+.card h2 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.chart-section {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.cluster-section {
+  margin-top: 40px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.analysis {
+  margin-top: 40px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  background: white;
+}
+
+th,
+td {
+  padding: 12px;
+
+  border: 1px solid #ddd;
+
+  text-align: center;
+}
+
+th {
+  background: #1976d2;
+
+  color: white;
+}
+form {
+  margin: 20px 0;
+}
+
+select {
+  padding: 10px;
+
+  border-radius: 8px;
+}
+
+button {
+  padding: 10px 15px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+.rendah {
+  background: #4caf50;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.sedang {
+  background: #ff9800;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.tinggi {
+  background: #f44336;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+.rendah {
+  background: #2ecc71;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.sedang {
+  background: #f39c12;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.tinggi {
+  background: #e74c3c;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th {
+  background: #34495e;
+  color: white;
+  padding: 12px;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+  background: #f5f5f5;
+}
+.analysis {
+  background: white;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+}
+input[type="date"] {
+  padding: 10px;
+
+  border-radius: 8px;
+
+  border: 1px solid #ddd;
+}

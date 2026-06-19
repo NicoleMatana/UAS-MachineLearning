@@ -1,0 +1,284 @@
+<!doctype html>
+<html>
+<head>
+    <title>Dashboard Clustering COVID-19 Indonesia</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Dashboard Clustering COVID-19 Indonesia</h1>
+
+    <!-- CARD STATISTIK -->
+
+    <div class="card-container">
+
+        <div class="card">
+            <h2>Total Positif</h2>
+            <p>{{ total_positif }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Total Sembuh</h2>
+            <p>{{ total_sembuh }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Total Meninggal</h2>
+            <p>{{ total_meninggal }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Total Dirawat</h2>
+            <p>{{ total_dirawat }}</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- FILTER -->
+
+    <form method="GET">
+
+        <label>Cluster :</label>
+
+        <select name="cluster">
+
+            <option value=""
+                {% if not selected_cluster %}
+                    selected
+                {% endif %}
+            >
+                Semua Data
+            </option>
+
+            <option value="Risiko Rendah"
+                {% if selected_cluster == "Risiko Rendah" %}
+                    selected
+                {% endif %}
+            >
+                Risiko Rendah
+            </option>
+
+            <option value="Risiko Sedang"
+                {% if selected_cluster == "Risiko Sedang" %}
+                    selected
+                {% endif %}
+            >
+                Risiko Sedang
+            </option>
+
+            <option value="Risiko Tinggi"
+                {% if selected_cluster == "Risiko Tinggi" %}
+                    selected
+                {% endif %}
+            >
+                Risiko Tinggi
+            </option>
+
+        </select>
+
+        <label>Tanggal Awal :</label>
+
+        <input
+            type="date"
+            name="start_date"
+            value="{{ start_date }}"
+        >
+
+        <label>Tanggal Akhir :</label>
+
+        <input
+            type="date"
+            name="end_date"
+            value="{{ end_date }}"
+        >
+
+        <button type="submit">
+            Filter
+        </button>
+
+    </form>
+
+    <hr>
+
+    <!-- GRAFIK DISTRIBUSI -->
+
+    <h2>Distribusi Cluster</h2>
+
+    <div style="width:80%; margin:auto;">
+        <canvas id="clusterChart"></canvas>
+    </div>
+
+    <br>
+
+    <!-- PERSENTASE -->
+
+    <div class="card-container">
+
+        <div class="card">
+            <h2>Risiko Rendah</h2>
+            <p>{{ persen_rendah }}%</p>
+        </div>
+
+        <div class="card">
+            <h2>Risiko Sedang</h2>
+            <p>{{ persen_sedang }}%</p>
+        </div>
+
+        <div class="card">
+            <h2>Risiko Tinggi</h2>
+            <p>{{ persen_tinggi }}%</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- TABEL -->
+
+    <h2>Data Hasil Clustering</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Positif</th>
+                <th>Meninggal</th>
+                <th>Kategori</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for row in table_data %}
+
+        <tr>
+
+            <td>{{ row.date }}</td>
+
+            <td>{{ row.jumlah_positif }}</td>
+
+            <td>{{ row.jumlah_meninggal }}</td>
+
+            <td>
+
+                {% if row.Kategori == "Risiko Rendah" %}
+
+                    <span class="rendah">
+                        {{ row.Kategori }}
+                    </span>
+
+                {% elif row.Kategori == "Risiko Sedang" %}
+
+                    <span class="sedang">
+                        {{ row.Kategori }}
+                    </span>
+
+                {% else %}
+
+                    <span class="tinggi">
+                        {{ row.Kategori }}
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <hr>
+
+    <!-- INSIGHT -->
+
+    <div class="analysis">
+
+        <h2>Insight Hasil Clustering</h2>
+
+        <p>{{ insight }}</p>
+
+    </div>
+
+    <hr>
+
+    <!-- KESIMPULAN -->
+
+    <div class="analysis">
+
+        <h2>Kesimpulan</h2>
+
+        <p>
+            Berdasarkan hasil clustering menggunakan algoritma
+            K-Means dengan nilai K optimal = 3 berdasarkan
+            Elbow Method, data COVID-19 berhasil
+            dikelompokkan menjadi kategori Risiko Rendah,
+            Risiko Sedang, dan Risiko Tinggi.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById("clusterChart");
+
+new Chart(ctx, {
+
+    type: "bar",
+
+    data: {
+
+        labels: {{ chart_labels | tojson }},
+
+        datasets: [{
+
+            label: "Jumlah Data",
+
+            data: {{ chart_values | tojson }},
+
+            backgroundColor: [
+                "#2ecc71",
+                "#f39c12",
+                "#e74c3c"
+            ]
+
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+                display: false
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
